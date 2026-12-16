@@ -1,0 +1,79 @@
+
+-- ALYA SPWANER
+-- Visual GUI only
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ALYA_SPAWNER"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 300, 0, 210)
+main.Position = UDim2.new(0.5, -150, 0.5, -105)
+main.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+local logo = Instance.new("ImageLabel")
+logo.Size = UDim2.new(0, 42, 0, 42)
+logo.Position = UDim2.new(0, 12, 0, 10)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://90074886319838"
+logo.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0, 220, 0, 40)
+title.Position = UDim2.new(0, 60, 0, 10)
+title.BackgroundTransparency = 1
+title.Text = "ALYA SPWANER"
+title.TextColor3 = Color3.fromRGB(190, 130, 255)
+title.TextSize = 22
+title.Font = Enum.Font.GothamBold
+title.Parent = main
+
+local input = Instance.new("TextBox")
+input.Size = UDim2.new(1, -30, 0, 43)
+input.Position = UDim2.new(0, 15, 0, 75)
+input.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+input.PlaceholderText = "WRITE FRUIT NAME HERE..."
+input.Text = ""
+input.TextColor3 = Color3.new(1,1,1)
+input.PlaceholderColor3 = Color3.fromRGB(145,145,160)
+input.TextSize = 14
+input.Font = Enum.Font.Gotham
+input.Parent = main
+Instance.new("UICorner", input).CornerRadius = UDim.new(0, 8)
+
+local spawn = Instance.new("TextButton")
+spawn.Size = UDim2.new(1, -30, 0, 43)
+spawn.Position = UDim2.new(0, 15, 0, 130)
+spawn.BackgroundColor3 = Color3.fromRGB(125, 65, 210)
+spawn.Text = "SPWAN"
+spawn.TextColor3 = Color3.new(1,1,1)
+spawn.TextSize = 17
+spawn.Font = Enum.Font.GothamBold
+spawn.Parent = main
+Instance.new("UICorner", spawn).CornerRadius = UDim.new(0, 8)
+
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, -20, 0, 25)
+status.Position = UDim2.new(0, 10, 0, 180)
+status.BackgroundTransparency = 1
+status.Text = "ALYA SYSTEM READY"
+status.TextColor3 = Color3.fromRGB(120, 220, 150)
+status.TextSize = 12
+status.Font = Enum.Font.Gotham
+status.Parent = main
+
+spawn.MouseButton1Click:Connect(function()
+    if input.Text == "" then
+        status.Text = "ENTER A FRUIT NAME FIRST!"
+    else
+        status.Text = "VISUAL PREVIEW: " .. input.Text
+    end
+end)
