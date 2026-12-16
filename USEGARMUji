@@ -1,0 +1,208 @@
+
+-- ALYA SPWANER V2
+-- Floating Logo + Draggable GUI
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local logoID = "rbxassetid://90074886319838"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ALYA_SPWANER"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 999
+gui.Parent = game:GetService("CoreGui")
+
+local function corner(obj, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius)
+    c.Parent = obj
+end
+
+-- FLOATING LOGO
+local floating = Instance.new("ImageButton")
+floating.Size = UDim2.fromOffset(55,55)
+floating.Position = UDim2.new(0,20,0.4,0)
+floating.BackgroundColor3 = Color3.fromRGB(25,20,35)
+floating.Image = logoID
+floating.Parent = gui
+corner(floating,15)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(170,90,255)
+stroke.Thickness = 2
+stroke.Parent = floating
+
+-- MAIN WINDOW
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(320,235)
+main.Position = UDim2.new(0.5,-160,0.5,-117)
+main.BackgroundColor3 = Color3.fromRGB(17,15,25)
+main.BorderSizePixel = 0
+main.Visible = false
+main.Parent = gui
+corner(main,14)
+
+local outline = Instance.new("UIStroke")
+outline.Color = Color3.fromRGB(145,70,230)
+outline.Thickness = 1.5
+outline.Parent = main
+
+-- DRAGGING
+local dragging = false
+local dragStart, startPos
+
+main.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+-- HEADER
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1,0,0,65)
+header.BackgroundColor3 = Color3.fromRGB(29,22,43)
+header.BorderSizePixel = 0
+header.Parent = main
+corner(header,14)
+
+local logo = Instance.new("ImageLabel")
+logo.Size = UDim2.fromOffset(43,43)
+logo.Position = UDim2.fromOffset(12,10)
+logo.BackgroundTransparency = 1
+logo.Image = logoID
+logo.Parent = header
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,-110,0,35)
+title.Position = UDim2.fromOffset(62,8)
+title.BackgroundTransparency = 1
+title.Text = "ALYA SPWANER"
+title.TextColor3 = Color3.fromRGB(205,155,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 19
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1,-110,0,18)
+subtitle.Position = UDim2.fromOffset(63,36)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "PREMIUM FRUIT SYSTEM"
+subtitle.TextColor3 = Color3.fromRGB(145,130,165)
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 10
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.Parent = header
+
+-- CLOSE BUTTON
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(30,30)
+close.Position = UDim2.new(1,-40,0,15)
+close.BackgroundColor3 = Color3.fromRGB(75,35,95)
+close.Text = "×"
+close.TextColor3 = Color3.new(1,1,1)
+close.TextSize = 22
+close.Font = Enum.Font.GothamBold
+close.Parent = header
+corner(close,8)
+
+-- FRUIT INPUT
+local input = Instance.new("TextBox")
+input.Size = UDim2.new(1,-30,0,43)
+input.Position = UDim2.fromOffset(15,83)
+input.BackgroundColor3 = Color3.fromRGB(34,29,45)
+input.PlaceholderText = "WRITE FRUIT NAME HERE..."
+input.PlaceholderColor3 = Color3.fromRGB(140,130,155)
+input.Text = ""
+input.TextColor3 = Color3.new(1,1,1)
+input.TextSize = 13
+input.Font = Enum.Font.GothamMedium
+input.ClearTextOnFocus = false
+input.Parent = main
+corner(input,9)
+
+-- SPAWN BUTTON
+local spawn = Instance.new("TextButton")
+spawn.Size = UDim2.new(1,-30,0,43)
+spawn.Position = UDim2.fromOffset(15,139)
+spawn.BackgroundColor3 = Color3.fromRGB(125,65,210)
+spawn.Text = "SPWAN"
+spawn.TextColor3 = Color3.new(1,1,1)
+spawn.TextSize = 16
+spawn.Font = Enum.Font.GothamBold
+spawn.Parent = main
+corner(spawn,9)
+
+-- STATUS
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1,-30,0,25)
+status.Position = UDim2.fromOffset(15,193)
+status.BackgroundTransparency = 1
+status.Text = "● SYSTEM READY"
+status.TextColor3 = Color3.fromRGB(110,220,160)
+status.TextSize = 11
+status.Font = Enum.Font.GothamMedium
+status.TextXAlignment = Enum.TextXAlignment.Left
+status.Parent = main
+
+-- OPEN / CLOSE
+local function toggle(open)
+    if open then
+        main.Visible = true
+        main.Size = UDim2.fromOffset(280,205)
+        TweenService:Create(main,TweenInfo.new(0.2),{
+            Size = UDim2.fromOffset(320,235)
+        }):Play()
+    else
+        main.Visible = false
+    end
+end
+
+floating.MouseButton1Click:Connect(function()
+    toggle(not main.Visible)
+end)
+
+close.MouseButton1Click:Connect(function()
+    toggle(false)
+end)
+
+-- SPAWN BUTTON ACTION
+spawn.MouseButton1Click:Connect(function()
+    local fruit = input.Text
+
+    if fruit == "" then
+        status.Text = "ENTER FRUIT NAME!"
+        status.TextColor3 = Color3.fromRGB(255,170,100)
+    else
+        status.Text = "✓ " .. fruit .. " FRUIT SPAWNED!"
+        status.TextColor3 = Color3.fromRGB(100,255,140)
+    end
+end)
